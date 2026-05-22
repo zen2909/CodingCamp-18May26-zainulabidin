@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, user-scalable=yes"
+    />
+    <title>Life Dashboard | Focus & Organize</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <div class="logo">
+          <span class="logo-icon">✨</span>
+          <span class="logo-text">Life Dashboard</span>
+        </div>
+
+        <nav class="nav-menu">
+          <button class="nav-item active" data-section="greeting">
+            <span class="nav-icon">👋</span>
+            <span>Greeting</span>
+          </button>
+          <button class="nav-item" data-section="timer">
+            <span class="nav-icon">⏱️</span>
+            <span>Focus Timer</span>
+          </button>
+          <button class="nav-item" data-section="todo">
+            <span class="nav-icon">📋</span>
+            <span>To-Do List</span>
+          </button>
+          <button class="nav-item" data-section="links">
+            <span class="nav-icon">🔗</span>
+            <span>Quick Links</span>
+          </button>
+        </nav>
+
+        <button id="themeToggle" class="theme-switch">
+          <span class="theme-icon-dark">🌙</span>
+          <span class="theme-icon-light">☀️</span>
+          <span class="theme-text">Dark Mode</span>
+        </button>
+      </aside>
+
+      <!-- Main Content -->
+      <main class="main-content">
+        <!-- Greeting Section -->
+        <section id="greeting-section" class="content-section active">
+          <div class="greeting-card">
+            <div class="greeting-emoji" id="greetingEmoji">🌅</div>
+            <h1 id="greetingText" class="greeting-title">Good morning,</h1>
+            <div class="name-container">
+              <input
+                type="text"
+                id="userName"
+                placeholder="Enter your name"
+                maxlength="30"
+              />
+              <button id="saveNameBtn" class="icon-btn">💾</button>
+            </div>
+            <div class="datetime-card">
+              <div id="clock" class="clock">--:--:--</div>
+              <div id="date" class="date">----, -- ----- ----</div>
+            </div>
+          </div>
+
+          <div class="quote-card">
+            <p id="dailyQuote" class="quote-text">
+              "Stay focused, stay productive."
+            </p>
+          </div>
+        </section>
+
+        <!-- Timer Section -->
+        <section id="timer-section" class="content-section">
+          <div class="timer-card">
+            <h2 class="section-title">🍅 Focus Timer</h2>
+            <div class="timer-ring">
+              <svg
+                class="timer-progress"
+                width="200"
+                height="200"
+                viewBox="0 0 200 200"
+              >
+                <circle
+                  cx="100"
+                  cy="100"
+                  r="90"
+                  fill="none"
+                  stroke="rgba(0,0,0,0.05)"
+                  stroke-width="8"
+                />
+                <circle
+                  id="timerRing"
+                  cx="100"
+                  cy="100"
+                  r="90"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="8"
+                  stroke-linecap="round"
+                  stroke-dasharray="565.48"
+                  stroke-dashoffset="0"
+                  transform="rotate(-90 100 100)"
+                />
+              </svg>
+              <div class="timer-display" id="timerDisplay">25:00</div>
+            </div>
+            <div class="timer-controls">
+              <button id="startTimer" class="btn btn-primary">▶ Start</button>
+              <button id="stopTimer" class="btn btn-secondary">⏸ Stop</button>
+              <button id="resetTimer" class="btn btn-secondary">
+                🔄 Reset
+              </button>
+            </div>
+            <div class="timer-status" id="timerStatus">Ready to focus</div>
+          </div>
+        </section>
+
+        <!-- To-Do Section -->
+        <section id="todo-section" class="content-section">
+          <div class="todo-card">
+            <div class="section-header">
+              <h2 class="section-title">📝 To-Do List</h2>
+              <div class="task-stats">
+                <span id="taskCount">0 tasks</span>
+                <span id="completedCount">0 completed</span>
+              </div>
+            </div>
+
+            <div class="todo-input-group">
+              <input
+                type="text"
+                id="newTask"
+                placeholder="Write a new task..."
+                autocomplete="off"
+              />
+              <button id="addTaskBtn" class="btn btn-primary">
+                + Add Task
+              </button>
+            </div>
+
+            <div class="todo-filters">
+              <button class="filter-btn active" data-filter="all">All</button>
+              <button class="filter-btn" data-filter="active">Active</button>
+              <button class="filter-btn" data-filter="completed">
+                Completed
+              </button>
+            </div>
+
+            <ul id="todoList" class="todo-list"></ul>
+
+            <div class="todo-actions">
+              <button id="clearCompletedBtn" class="btn-text">
+                Clear completed
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Quick Links Section -->
+        <section id="links-section" class="content-section">
+          <div class="links-card">
+            <h2 class="section-title">🔗 Quick Links</h2>
+
+            <div class="link-input-group">
+              <input
+                type="text"
+                id="linkName"
+                placeholder="Site name (e.g., GitHub)"
+              />
+              <input type="url" id="linkUrl" placeholder="https://..." />
+              <button id="addLinkBtn" class="btn btn-primary">
+                + Add Link
+              </button>
+            </div>
+
+            <div id="linksContainer" class="links-grid"></div>
+
+            <div class="default-links-hint">
+              <p>💡 Tip: Click ❌ to remove a link</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="js/script.js"></script>
+  </body>
+</html>

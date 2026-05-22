@@ -1,0 +1,33 @@
+{
+  "projectName": "To-Do List Life Dashboard",
+  "course": "CCSE Life Dashboard",
+  "batchDate": "18May26",
+  "author": "participant-name",
+  "technologyStack": {
+    "frontend": ["HTML5", "CSS3", "Vanilla JavaScript"],
+    "storage": "Local Storage API",
+    "backend": "none"
+  },
+  "features": {
+    "mvp": [
+      "greeting with time and date",
+      "focus timer 25 minutes with start/stop/reset",
+      "to-do list add/edit/delete/mark done",
+      "to-do list save to Local Storage",
+      "quick links buttons open websites",
+      "quick links save to Local Storage"
+    ],
+    "challenges": [
+      "dark mode / light mode toggle",
+      "custom name in greeting",
+      "prevent duplicate tasks"
+    ]
+  },
+  "nonFunctional": {
+    "simplicity": true,
+    "performance": true,
+    "responsive": true
+  },
+  "browserSupport": ["Chrome", "Firefox", "Edge", "Safari"],
+  "deployment": "GitHub Pages"
+}
